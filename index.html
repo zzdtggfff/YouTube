@@ -2,74 +2,64 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Stream Widgets</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stream Overlay</title>
     <style>
-        /* Убираем все отступы и делаем фон прозрачным */
+        /* Сброс стилей и прозрачный фон */
         html, body {
             margin: 0;
             padding: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0);
+            background: transparent !important;
             overflow: hidden;
         }
 
-        /* Контейнер для каждого виджета */
-        .widget-container {
+        /* Контейнеры для виджетов */
+        .widget-box {
             position: absolute;
             border: none;
-            overflow: hidden;
+            width: 100%;
+            height: 100%;
         }
 
-        /* Алерты (Донаты и Ютуб) - по центру экрана */
-        #alerts-layer {
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 10;
-        }
-
-        /* Сбор средств - снизу */
-        #goal-layer {
+        /* Настройка для полоски сбора средств (внизу) */
+        .goal-box {
             bottom: 0;
-            left: 0;
-            width: 100vw;
-            height: 200px;
-            z-index: 5;
+            height: 200px; 
         }
 
         iframe {
             width: 100%;
             height: 100%;
             border: none;
-            background: transparent;
+            background: transparent !important;
         }
     </style>
 </head>
 <body>
 
-    <!-- Слой для Донатов -->
-    <div id="alerts-layer" class="widget-container">
+    <!-- Слой оповещений (Донаты) -->
+    <div class="widget-box">
         <iframe src="https://www.donationalerts.com/widget/alerts?group_id=1&token=cBTL83ouVpdMwemEeNdm&force_work=1"></iframe>
     </div>
 
-    <!-- Слой для Подписок YouTube -->
-    <div style="top:0; left:0; width:100vw; height:100vh; z-index:11;" class="widget-container">
+    <!-- Слой оповещений (YouTube подписки) -->
+    <div class="widget-box">
         <iframe src="https://www.donationalerts.com/widget/alerts?group_id=2&token=cBTL83ouVpdMwemEeNdm&force_work=1"></iframe>
     </div>
 
-    <!-- Слой для Сбора средств -->
-    <div id="goal-layer" class="widget-container">
+    <!-- Слой сбора средств -->
+    <div class="widget-box goal-box">
         <iframe src="https://www.donationalerts.com/widget/goal/8037486?token=cBTL83ouVpdMwemEeNdm&force_work=1"></iframe>
     </div>
 
     <script>
-        // Скрипт для принудительного обновления фреймов при загрузке
+        // Скрипт для принудительной активации виджетов при загрузке
         window.onload = function() {
-            var iframes = document.getElementsByTagName('iframe');
-            for (var i = 0; i < iframes.length; i++) {
-                iframes[i].src = iframes[i].src;
+            const frames = document.getElementsByTagName('iframe');
+            for (let i = 0; i < frames.length; i++) {
+                frames[i].contentWindow.location.reload();
             }
         };
     </script>
