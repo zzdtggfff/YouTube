@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        /* Общие настройки фона */
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: transparent; /* Прозрачный фон для стрима */
+            width: 1920px; /* Стандартное разрешение */
+            height: 1080px;
+        }
+
+        /* Общий стиль для всех виджетов */
+        iframe {
+            position: absolute;
+            border: none;
+            overflow: hidden;
+        }
+
+        /* Позиция для алертов (Донаты и Подписки) */
+        /* Размещены в одном месте, так как они всплывающие */
+        #alerts {
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 400px;
+        }
+
+        /* Позиция для Сбора средств */
+        #goal {
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 150px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Виджет оповещений о донатах -->
+    <iframe id="alerts" src="https://www.donationalerts.com/widget/alerts?group_id=1&token=cBTL83ouVpdMwemEeNdm"></iframe>
+
+    <!-- Виджет оповещений о подписках YouTube (Группа 2) -->
+    <iframe id="alerts-yt" src="https://www.donationalerts.com/widget/alerts?group_id=2&token=cBTL83ouVpdMwemEeNdm" style="top: 50px; left: 50%; transform: translateX(-50%); width: 600px; height: 400px;"></iframe>
+
+    <!-- Виджет сбора средств -->
+    <iframe id="goal" src="https://www.donationalerts.com/widget/goal/8037486?token=cBTL83ouVpdMwemEeNdm"></iframe>
+
+</body>
+</html>
